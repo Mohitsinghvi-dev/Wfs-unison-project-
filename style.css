@@ -1,0 +1,2884 @@
+/*
+=========================================
+1. GLOBAL & RESET
+=========================================
+*/
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #222;
+    background-color: #fff;
+    overflow-x: hidden;
+    /* Prevents side scrolling */
+}
+
+.main {
+    max-width: 1620px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+svg {
+    width: 25px;
+    height: 25px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/*
+=========================================
+2. HEADER STYLES
+=========================================
+*/
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 5%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    position: relative;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo {
+    width: 166px;
+}
+
+.brand {
+    font-size: 2rem;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1f3557;
+    line-height: 1;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-sub {
+    font-size: 0.9rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+/* Desktop Navigation */
+.main-nav {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    gap: 35px;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-nav a {
+    font-size: 18px;
+    color: #1f3557;
+    text-decoration: none;
+    padding: 0 8px;
+    position: relative;
+    font-family: "Montserrat", sans-serif;
+}
+
+.main-nav a:hover {
+    color: #007cba;
+}
+
+/* =========================================
+   FIXED: HEADER NAVIGATION HOVER EFFECT
+   ========================================= */
+
+/* 1. Target ALL Navigation Links (including those inside dropdowns) */
+.main-nav a {
+    font-size: 18px;
+    color: #1f3557;
+    text-decoration: none;
+    padding: 0 8px 5px 8px;
+    /* Added 5px bottom padding for the underline gap */
+    position: relative;
+    /* CRITICAL: Positioning context for ::after */
+    transition: color 0.3s;
+    display: inline-block;
+    /* Ensures width calculation works */
+}
+
+/* 2. Create the Underline Bar (Starts Hidden) */
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    /* Starts at zero width (hidden) */
+    height: 2px;
+    bottom: 0;
+    /* Positioned at the bottom of the link's padding */
+    left: 0;
+    background-color: #2F4372;
+    /* The blue color */
+    transition: width 0.3s ease-out;
+    /* The animation transition */
+}
+
+/* 3. Hover State: Expands the bar to full width */
+.main-nav a:hover {
+    color: #2F4372;
+    /* Change text color on hover */
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+    /* Expands to full width on hover */
+}
+
+/* --- Ensure Dropdown Toggle button also gets the hover effect --- */
+
+/* If your dropdown trigger is not just an <a> tag, ensure it has the necessary styles: */
+/* Example for a span or button acting as the trigger: 
+.dropdown .dropdown-trigger {
+    position: relative; 
+    display: inline-block;
+    padding: 0 8px 5px 8px; 
+    cursor: pointer;
+    // Apply ::after logic here too if needed 
+}
+*/
+
+/* Dropdown Menu */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    min-width: 160px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    z-index: 101;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: #1f3557;
+    text-decoration: none;
+    display: block;
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+    background-color: #eee;
+}
+
+.header-right {
+    margin-left: auto;
+}
+
+.inquiry-btn {
+    background: #2F4372;
+    color: #fff;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    padding: 10px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.inquiry-btn:hover {
+    background: #213556;
+}
+
+/* Mobile Menu Icon (Hamburger) */
+.mobile-menu-icon {
+    display: block;
+    /* Hidden on desktop */
+}
+
+/* =========================================
+   MOBILE HAMBURGER & SLIDE MENU (RIGHT SIDE)
+========================================= */
+
+/* 1. Hamburger Button Styling */
+.hamburger-btn {
+    display: none;
+    /* Hidden on desktop */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 15px;
+    /* Add space between elements */
+    z-index: 101;
+}
+
+.hamburger-btn span {
+    width: 100%;
+    height: 3px;
+    background-color: #1f3557;
+    border-radius: 3px;
+    transition: all 0.3s linear;
+}
+
+/* 2. The Dark Overlay */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* 3. The Sliding White Box (FROM LEFT) */
+.mobile-menu-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* CHANGED: Pin to LEFT side */
+    /* right: 0;  <-- This was removed */
+    width: 280px;
+    height: 100%;
+    background: #fff;
+    /* CHANGED: Start off-screen to the LEFT */
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* 4. Active State */
+.mobile-menu-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.mobile-menu-overlay.active .mobile-menu-container {
+    transform: translateX(0);
+    padding: 20px;
+    /* Slide in */
+}
+
+/* 5. Menu Header */
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-logo {
+    width: 120px;
+}
+
+.close-menu-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #1f3557;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* 6. Links List & Dropdown (Same as before) */
+.mobile-menu-links {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+}
+
+/* --- FIX APPLIED HERE: Added 10px left padding to the link for indentation --- */
+.mobile-menu-links li a {
+    display: block;
+    padding: 12px 0 12px 10px;
+    /* ORIGINAL: padding: 12px 0; */
+    color: #1f3557;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border-bottom: 1px solid #f9f9f9;
+    text-transform: uppercase;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- FIX APPLIED HERE: Added 10px left padding to the dropdown trigger for indentation --- */
+.dropdown-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0 12px 10px;
+    /* ORIGINAL: padding: 12px 0; */
+    color: #1f3557;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 1px solid #f9f9f9;
+    text-transform: uppercase;
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.mobile-submenu {
+    list-style: none;
+    padding-left: 15px;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: #fff;
+}
+
+.mobile-submenu.open {
+    max-height: 500px;
+}
+
+.mobile-submenu li a {
+    color: #007cba;
+    font-size: 0.95rem;
+    border-bottom: none;
+    padding: 8px 0;
+    text-transform: capitalize;
+}
+
+.mobile-inquiry-wrapper {
+    padding: 20px;
+    margin-top: auto;
+}
+
+.inquiry-btn.mobile-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   MEDIA QUERY (UPDATED)
+========================================= */
+@media (max-width: 1050px) {
+
+    /* Hide Desktop Nav */
+    .main-nav {
+        display: none !important;
+    }
+
+    /* Ensure Header Right is VISIBLE (it holds the hamburger) */
+    .header-right {
+        display: flex !important;
+        align-items: center;
+    }
+
+    /* Hide the Desktop Inquiry Button (Inside Header Right) */
+    .header-right .inquiry-btn {
+        display: none !important;
+    }
+
+    /* Show the Hamburger (Inside Header Right) */
+    .hamburger-btn {
+        display: flex;
+    }
+}
+
+
+/*
+=========================================
+3. HOME: BANNER & STATS
+=========================================
+*/
+.banner {
+    background: #eee;
+    text-align: center;
+}
+
+.gif-banner {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    max-height: 682px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stats-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #2f4372;
+    color: #fff;
+    padding: 38px 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin: 0;
+}
+
+.stats-block {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    max-width: 400px;
+    padding: 0 20px;
+}
+
+.stats-block:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 1px;
+    height: 88px;
+    width: 1.5px;
+    background: white;
+}
+
+.stats-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    margin-bottom: 12px;
+    line-height: 1.07;
+}
+
+.stats-desc {
+    font-size: 1.23rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    margin-bottom: 0;
+    line-height: 1.25;
+}
+
+.btn-br {
+    width: 191px;
+    height: 40px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-weight: 700;
+    background-color: rgb(45 69 117);
+    color: rgb(255 255 255);
+    margin-top: 20px;
+}
+
+/*
+=========================================
+4. HOME: ABOUT SLIDER
+=========================================
+*/
+.about-slider-section {
+    display: flex;
+    border-radius: 16px;
+    overflow: hidden;
+    align-items: stretch;
+    max-width: 1600px;
+    padding: 0 5%;
+    margin: 40px auto;
+}
+
+.about-slider-content {
+    max-width: 50%;
+    padding: 40px 40px 40px 0;
+    text-align: justify;
+    display: flex;
+    line-height: 26px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-slider-content h2 {
+    color: #2f4372;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    line-height: 2rem;
+}
+
+.about-slider-content .highlight,
+.highlight {
+    font-weight: 700;
+    color: #2f4372;
+}
+
+.about-btn {
+    background: #2f4372;
+    color: #fff;
+    max-width: 148px;
+    padding: 13px 21px;
+    text-decoration: none;
+    margin-top: 30px;
+    font-size: 16px;
+    display: inline-block;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.about-btn:hover {
+    background: #213556;
+}
+
+.about-slider {
+    flex: 1 1 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    max-height: 540px;
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+    max-height: 406px;
+    object-fit: contain;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #2f4372;
+    color: #fff;
+    border: none;
+    font-size: 25px;
+    height: 56px;
+    cursor: pointer;
+    opacity: 0.9;
+    z-index: 2;
+    transition: background 0.2s;
+    padding: 11px;
+}
+
+.slider-arrow.left {
+    left: 0;
+}
+
+.slider-arrow.right {
+    right: 0;
+}
+
+.slider-arrow:hover {
+    background: #213556;
+}
+
+/*
+=========================================
+5. HOME: PROJECTS
+=========================================
+*/
+.projects-section {
+    padding: 40px 5%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.projects-cards {
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+    gap: 20px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-image-wrapper {
+    position: relative;
+    height: 220px;
+    width: 100%;
+}
+
+.proj-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.proj-status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    z-index: 2;
+}
+
+.ongoing {
+    background-color: #1f3557;
+}
+
+.completed {
+    background-color: #2F4372;
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    text-align: left;
+}
+
+#projects-cards {
+    justify-content: center;
+}
+
+.proj-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1f3557;
+    margin-bottom: 10px;
+}
+
+.proj-location {
+    font-size: 15px;
+    color: #2D459D;
+    line-height: 1.5;
+    display: flex;
+    padding-left: 12px;
+    /* align-items: start; */
+    gap: 8px;
+    /* padding-right: 78px; */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid #f0f0f0;
+    background-color: #fff;
+}
+
+.footer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 600;
+    width: 45%;
+}
+
+.footer-item .icon {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #1f3557;
+}
+
+.footer-separator {
+    width: 1px;
+    height: 35px;
+    background-color: #ddd;
+}
+
+.projects-nav .proj-arrow {
+    background: #1f3557;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 5px;
+    border-radius: 4px;
+}
+
+/*
+=========================================
+6. HOME: EXPERTISE (Single Box)
+=========================================
+*/
+.expertise-wrapper {
+    width: 100%;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.expertise-hero-bg {
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #1f3557;
+    position: relative;
+}
+
+.expertise-hero-bg::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.expertise-overlap-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+    position: relative;
+    z-index: 10;
+}
+
+.expertise-single-box {
+    background: #fff;
+    display: flex;
+    margin-top: -100px;
+    padding: 60px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 55px;
+    box-sizing: border-box;
+    height: auto;
+}
+
+.expertise-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 30px;
+    position: relative;
+}
+
+.expertise-item:not(:last-child) {
+    border-right: 1px solid #e0e0e0;
+}
+
+.expertise-icon {
+    margin-bottom: 20px;
+    color: #1f3557;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expertise-item h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #1f3557;
+    font-weight: 700;
+}
+
+.expertise-item p {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/*
+=========================================
+7. HOME: BLOGS
+=========================================
+*/
+.blogs-section {
+    max-width: 1600px;
+    margin: 60px auto;
+    padding: 0 5%;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.blogs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.blogs-header h2 {
+    color: #2f4372;
+    font-weight: 700;
+    font-size: 2.1rem;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.view-all-btn {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f3557;
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 2px solid #1f3557;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.blogs-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.2fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.featured-blog-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 4px;
+    max-height: 500px;
+}
+
+.featured-blog-content {
+    padding-right: 20px;
+}
+
+.secondary-blog-card {
+    height: 100%;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+    padding-bottom: 15px;
+}
+
+.secondary-blog-content {
+    padding: 15px;
+}
+
+.secondary-blog-image img {
+    height: 16rem;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 4px 4px 0 0;
+    margin-bottom: 10px;
+}
+
+.blog-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #777;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.blog-title-large {
+    font-size: 1.5rem;
+    color: #1f3557;
+    line-height: 2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    display: block;
+}
+
+.blog-title-small {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1f3557;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.blog-snippet {
+    font-size: 0.875rem;
+    color: #555;
+    margin-bottom: 25px;
+    line-height: 1.625;
+}
+
+a.blog-read-more {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1f3557;
+    text-decoration: none;
+}
+
+/*
+=========================================
+8. HOME: CONTACT FORM (Split)
+=========================================
+*/
+.contact-section-wrapper {
+    max-width: 1600px;
+    margin: 60px auto;
+    padding: 0 5%;
+}
+
+.contact-container {
+    display: flex;
+    min-height: 550px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.contact-form-box {
+    flex: 1;
+    background-color: #233666;
+    padding: 60px 50px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-form-box h2 {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.custom-input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.custom-input-group label {
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    background-color: #233666;
+    padding: 0 8px;
+    font-size: 0.85rem;
+    color: #ccd6ec;
+    font-weight: 500;
+    z-index: 10;
+}
+
+.custom-input-group input,
+.custom-input-group textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 18px 20px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.contact-submit-btn {
+    width: 100%;
+    background-color: #fff;
+    color: #233666;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.contact-image-box {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    min-height: 100%;
+}
+
+/*
+=========================================
+9. FOOTER (White) - HOME VERSION
+=========================================
+*/
+/* The second footer definition (below) is more detailed and used for the final format. */
+/* Using the second one provided by the user to ensure all definitions are present. */
+
+/*
+=========================================
+ABOUT US PAGE STYLES (Specific to about.php)
+=========================================
+*/
+/* --- 1. About Hero Section --- */
+.about-hero {
+    position: relative;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+
+.about-hero .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(35, 54, 102, 0.56) 0%, rgba(35, 54, 102, 0.35) 50%, rgba(35, 54, 102, 0.18) 100%);
+    z-index: 1;
+}
+
+.about-hero h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* --- 2. Who We Are (Intro Text) --- */
+.who-section {
+    padding: 60px 0px;
+    /* Original typo retained, assuming a mistake: should be '60px' */
+}
+
+.who-text h3 {
+    color: #1f3557;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.who-text p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    letter-spacing: 0px;
+    max-width: 1320px;
+    width: 100%;
+    line-height: 34px;
+    color: rgb(31 41 55);
+    /* font-weight: 300; */
+}
+
+/* --- 3. Mission / Vision Collage Grid (UPDATED) --- */
+.collage {
+    padding: 60px 5%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.luximg {
+    height: 320px;
+}
+
+.collage-grid {
+    display: grid;
+    /* 3 Equal Columns */
+    grid-template-columns: 1fr 1fr 1fr;
+    /* Fixed height for rows to make images/text equal */
+    grid-auto-rows: minmax(320px, auto);
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Common Tile Styles */
+.collage .tile {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+}
+
+/* Image Tiles */
+.collage .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Text Cards (Blue Box Styling) */
+.what-card,
+.why-card,
+.vision-card {
+    background-color: #1f3557;
+    color: #fff;
+    padding: 12px 25px;
+    /* display: flex; */
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.collage h4 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.collage p {
+    color: #ccd6ec;
+    /* Light blue-grey text */
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.collage ul {
+    padding-left: 20px;
+    margin: 0;
+    color: #ccd6ec;
+}
+
+.collage ul li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.collage ul li strong {
+    color: #fff;
+}
+
+/* --- 4. Projects Gallery (Sidebar Tabs + Masonry Grid) --- */
+.projects {
+    padding-bottom: 80px;
+}
+
+.projects-inner {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    /* Sidebar (fixed width) and Gallery (fluid width) */
+    gap: 40px;
+    align-items: start;
+}
+
+.projects-nav h5 {
+    color: #2f4372;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.projects-nav li {
+    padding: 15px 20px;
+    cursor: pointer;
+    color: #555;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+    margin-bottom: 5px;
+}
+
+.projects-nav li:hover {
+    background-color: #f4f4f4;
+    color: #2f4372;
+}
+
+/* Active State Styles */
+.projects-nav li.active {
+    background-color: #2f4372;
+    /* Blue Background */
+    color: #fff;
+    padding-left: 30px;
+}
+
+/* Arrow for Active Tab (The Blue Triangle) */
+.projects-nav li.active .tab-arrow {
+    position: absolute;
+    right: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Creates the blue triangle shape pointing right */
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 15px solid #2f4372;
+}
+
+/* Gallery Columns Layout (Masonry) - Obsolete/Alternative Layout */
+.gallery-columns-wrapper {
+    display: flex;
+    gap: 20px;
+    height: 600px;
+    /* Forces height to hold the masonry columns */
+}
+
+.gallery-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.gallery-col:nth-child(odd) .proj-item {
+    height: 100%;
+}
+
+/* Tall items */
+.gallery-col:nth-child(even) .proj-item {
+    height: calc(50% - 10px);
+}
+
+/* Split items */
+
+/*
+=========================================
+PROJECTS GALLERY (MASONRY FIX - Specific to About Us)
+=========================================
+*/
+.projects-gallery {
+    width: 100%;
+}
+
+/* The Grid: 4 Columns */
+.projects-gallery .gallery-grid {
+    display: grid;
+    /* Column Widths: Wide | Narrow | Wide | Narrow */
+    grid-template-columns: 1.2fr 1fr 1.2fr 1fr;
+    /* Fixed Row Height is CRITICAL for the puzzle layout */
+    grid-auto-rows: 220px;
+    gap: 15px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.projects-gallery .gallery-grid.updating {
+    opacity: 0;
+}
+
+/* The Tiles */
+.projects-gallery .proj-item {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.projects-gallery .proj-item img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+    border-radius: 0;
+}
+
+/* Zoom effect on hover (Optional, matches modern feel) */
+.projects-gallery .proj-item:hover img {
+    transform: scale(1.05);
+}
+
+/* --- MASONRY CLASSES (Applied by JS) --- */
+
+/* Row Spans (Height) */
+.g-row-2 {
+    grid-row: span 2;
+}
+
+/* Tall Images */
+.g-row-1 {
+    grid-row: span 1;
+}
+
+/* Short Images */
+
+/* Column Positions (Locks items in place) */
+.g-col-1 {
+    grid-column: 1;
+}
+
+.g-col-2 {
+    grid-column: 2;
+}
+
+.g-col-3 {
+    grid-column: 3;
+}
+
+.g-col-4 {
+    grid-column: 4;
+}
+
+/*
+=========================================
+LIGHTBOX STYLES (NO SHADOW / CLEAN VIEW)
+=========================================
+*/
+.proj-lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+    /* Dark background */
+    z-index: 9999;
+    padding: 20px;
+}
+
+.proj-lightbox[aria-hidden="false"] {
+    display: flex;
+}
+
+/* The container that holds the image */
+.proj-lightbox .lb-content {
+    position: relative;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* The Image Itself */
+.proj-lightbox .lb-content img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    /* Ensures the whole image is visible */
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* --- CONTROLS (Arrows & Close) --- */
+
+/* Close Button (Top Right) */
+.proj-lightbox .lb-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid #fff;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.proj-lightbox .lb-close:hover {
+    background: #fff;
+    color: #000;
+    transform: rotate(90deg);
+}
+
+/* Navigation Arrows (Fixed to screen edges) */
+.proj-lightbox .lb-prev,
+.proj-lightbox .lb-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.proj-lightbox .lb-prev {
+    left: 30px;
+}
+
+.proj-lightbox .lb-next {
+    right: 30px;
+}
+
+.proj-lightbox .lb-prev:hover,
+.proj-lightbox .lb-next:hover {
+    background: #2f4372;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/*
+=========================================
+PROJECTS PAGE STYLES (Gallery with Side Tabs)
+=========================================
+*/
+.projects-section {
+    padding: 60px 0px;
+}
+
+.projects-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+/* LEFT SIDE (TITLE + TABS) */
+.projects-sidebar {
+    min-width: 220px;
+}
+
+/* Title row "◆ OUR PROJECTS" */
+.projects-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.projects-diamond {
+    width: 10px;
+    height: 10px;
+    background: #213864;
+    /* navy-ish */
+    transform: rotate(45deg);
+}
+
+.projects-title {
+    text-transform: uppercase;
+    color: #213864;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+}
+
+/* Tabs */
+.projects-tabs {
+    list-style: none;
+    margin-top: 8px;
+}
+
+.projects-tabs li {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+}
+
+.project-tab {
+    padding: 10px 0;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #111827;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.project-tab:hover {
+    color: #213864;
+}
+
+/* ACTIVE TAB (blue bar + arrow) */
+.project-tab.active {
+    background: #2F4372;
+    color: #fff;
+    padding: 14px 22px;
+    clip-path: polygon(0% 0%, 87% 0%, 96% 50%, 87% 100%, 0% 100%);
+    margin-bottom: 12px;
+}
+
+/* Ensures spacing between non-active tabs */
+.project-tab+.project-tab {
+    margin-top: 8px;
+}
+
+/* -------- RIGHT SIDE (GALLERY) -------- */
+.projects-gallery {
+    flex: 1;
+}
+
+/* Grid layout to match screenshot: big tall – two small – big tall – two small */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 1.1fr 0.9fr;
+    grid-auto-rows: 230px;
+    gap: 12px;
+}
+
+/* Base style for each item */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background: #f3f4f6;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Slide up animation for gallery reload */
+.gallery-item.show img {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific positions to copy the layout */
+.gallery-item:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    /* big tall left */
+}
+
+.gallery-item:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    /* top small second column */
+}
+
+.gallery-item:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    /* bottom small second column */
+}
+
+.gallery-item:nth-child(4) {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    /* big tall middle-right */
+}
+
+.gallery-item:nth-child(5) {
+    grid-column: 4;
+    grid-row: 1;
+    /* top small last column */
+}
+
+.gallery-item:nth-child(6) {
+    grid-column: 4;
+    grid-row: 2;
+    /* bottom small last column */
+}
+
+/*
+=========================================
+PROJECT INFO TABS & AMENITIES GRID
+=========================================
+*/
+/* Project Hero */
+.project-hero {
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(7 4 4 / 76%);
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.project-main-title {
+    color: #2f4372;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+/* Tab Navigation Bar (General) */
+.info-tabs-nav,
+.gallery-tabs {
+    display: flex;
+    gap: 27px;
+    border-bottom: 1px solid #eee;
+    padding-left: 16px;
+}
+
+.info-tab-btn,
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    padding: 10px 0;
+    cursor: pointer;
+    color: #777;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.info-tab-btn.active,
+.tab-btn.active {
+    color: #2f4372;
+    /* Dark Blue */
+    font-weight: 700;
+    border-bottom: 3px solid #2f4372;
+}
+
+/* Tab Content Logic */
+.info-tab-content,
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.info-tab-content.active,
+.tab-content.active {
+    display: block;
+    padding: 9px;
+}
+
+/* Key Features List */
+.key-features {
+    display: flex;
+    gap: 165px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.key-features li {
+    background: #fff;
+    padding: 15px;
+
+}
+
+.key-features strong {
+    display: block;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+
+/* info tab animation */
+
+/* =========================================
+   FIXED: UPPER INFO TABS (Description/Amenities)
+   ========================================= */
+
+/* 1. Base Button State */
+.info-tab-btn,
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #777;
+    font-family: inherit;
+
+    position: relative;
+    /* CRITICAL: Positioning context for ::after */
+    padding: 10px 0;
+    padding-bottom: 10px;
+    /* Ensures space for the bar below the text */
+    transition: color 0.3s ease;
+}
+
+/* 2. Create the Animated Underline Bar (Starts Hidden) */
+.info-tab-btn::after,
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    /* Starts hidden */
+    height: 3px;
+    bottom: 0;
+    /* Positions the bar exactly at the bottom of the button padding */
+    left: 0;
+    background-color: #2F4372;
+    transition: width 0.3s ease-out;
+    /* FIX: Smooth animation on width */
+}
+
+/* 3. Active/Hover State: Expands the bar and changes color */
+.info-tab-btn.active,
+.tab-btn.active {
+    color: #2f4372;
+    font-weight: 700;
+    /* CRITICAL: Remove the old, laggy border to avoid conflict */
+    border-bottom: none;
+}
+
+.info-tab-btn.active::after,
+.tab-btn.active::after,
+.info-tab-btn:hover::after,
+.tab-btn:hover::after {
+    width: 100%;
+    /* Expands to full width when active or hovered */
+}
+
+/* Also ensure hover changes text color */
+.info-tab-btn:hover,
+.tab-btn:hover {
+    color: #2f4372;
+}
+
+/* Amenities Icons Grid */
+/* =========================================
+   FIXED: AMENITIES ICONS GRID (Guarantees 5 items visually)
+   ========================================= */
+
+.amenities-grid-container {
+    display: grid;
+    /* CRITICAL FIX: Use explicit 5 columns for maximum visible items, 
+       or use auto-fit if you want them to wrap naturally based on screen size.
+       Let's stick to auto-fit with a wide min-width to ensure 5 fit on desktop. */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.amenity-card {
+    /* background: #fff; */
+    padding: 20px 10px;
+    /* border-radius: 8px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); */
+    height: 100%;
+    grid-column: span 1;
+}
+
+.hidden-amenity {
+    display: none;
+}
+
+/* --- RESPONSIVE OVERRIDES --- */
+
+/* Tablet: Switch to 3 columns, then 2, then 1 */
+@media (max-width: 1024px) {
+    .amenities-grid-container {
+        /* On medium screens, show 3 columns */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .amenities-grid-container {
+        /* On smaller tablets, show 2 columns */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .featured-blog-image img {
+        height: 213px;
+    }
+
+    #projects-cards {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .amenities-grid-container {
+        /* On small phones, show 1 column */
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+/* === VIDEO SECTION === */
+.project-video {
+    margin: 60px 0;
+    position: relative;
+}
+
+.video-thumbnail {
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-btn {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    border: none;
+    font-size: 2rem;
+    color: #2f4372;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    background: #fff;
+}
+
+/* --- INLINE VIDEO SECTION CSS --- */
+
+/* 1. Main Container */
+.project-video {
+    position: relative;
+    width: 100%;
+    height: 742px;
+    /* Adjust height as needed (e.g., 60vh or 400px) */
+    overflow: hidden;
+    max-width: 1320px;
+    margin: 75px auto;
+}
+
+/* 2. Thumbnail (Cover Image) */
+.video-thumbnail {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+/* 3. The Hidden Video Wrapper */
+.inline-video-wrapper {
+    display: none;
+    /* Hidden by default, JS shows it */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 10;
+}
+
+/* 4. The Video Player Itself */
+.inline-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Ensures video fills the box without stretching */
+}
+
+/* 5. The Cross (Close) Button */
+.close-inline-video {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent black */
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    /* Makes it a perfect circle */
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    /* Ensures it sits ON TOP of the video */
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect for Close Button */
+.close-inline-video:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.1);
+    /* Slight zoom on hover */
+}
+
+/* --- VIDEO SLIDER STYLES --- */
+
+/* Hide all slides by default */
+.video-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+/* Show only the active slide */
+.video-slide.active {
+    display: block;
+}
+
+/* Arrow Buttons Styling */
+/* 3. Left/Right Arrows (Circular Style) */
+.vid-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    /* Circle Shape */
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+
+    /* Colors */
+    background: rgba(0, 0, 0, 0.6);
+    /* Dark semi-transparent background */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    /* Optional: thin white border */
+
+    /* Centering the Arrow Icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Text/Icon Style */
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 50;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+/* Specific Positioning */
+.vid-prev {
+    left: 20px;
+}
+
+.vid-next {
+    right: 20px;
+}
+
+/* Hover Effect */
+.vid-arrow:hover {
+    background: white;
+    color: black;
+    /* Swaps colors on hover */
+    transform: translateY(-50%) scale(1.1);
+    /* Slight pop effect */
+    border-color: white;
+}
+
+/* Keep your existing inline-video styles exactly as they were */
+.video-thumbnail {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inline-video-wrapper {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 10;
+}
+
+.inline-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.close-inline-video {
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    /* Moved slightly left to avoid hitting arrow */
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+
+
+/* Update this rule in style.css */
+.amenity-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+
+
+
+
+
+
+/* === GALLERY COLLAGE === */
+.amenities-collage-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.collage-left-column {
+    flex: 7;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+}
+
+.collage-right-column {
+    flex: 7;
+}
+
+.amenities-collage-grid.layout-right {
+    flex-direction: row-reverse;
+}
+
+.collage-item {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+    min-height: 215px;
+    margin: 0 auto;
+}
+
+.tall-item {
+    height: 100%;
+    min-height: 450px;
+}
+
+.floorplan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.floorplan-item {
+    height: 400px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: #fff;
+    border: 1px solid #eee;
+    cursor: pointer;
+}
+
+.left-side-grid {
+    display: grid;
+    /* This creates exactly 2 columns */
+    grid-template-columns: 1fr 1fr;
+    /* This creates exactly 2 rows */
+    grid-template-rows: 250px 250px;
+    gap: 15px;
+
+    /* CRITICAL: This prevents the images from stretching to fill the whole page 
+       if the 5th image is missing. Adjust '60%' to whatever width you need. */
+    width: 50%;
+    /* Optional: Keeps it from getting too big on huge screens */
+    max-width: 900px;
+}
+
+.grid-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* This ensures images don't look squished */
+    display: block;
+    /* Optional: matches your screenshot style */
+}
+
+/* Responsive: On mobile, make it full width */
+@media (max-width: 768px) {
+    .left-side-grid {
+        width: 100%;
+        grid-template-rows: 209px 272px;
+        gap: 10px;
+    }
+
+    .project-video {
+        margin: 51px auto;
+        height: 340px;
+    }
+}
+
+/* === RELATED PROJECTS CAROUSEL === */
+.related-projects {
+    margin: 60px 0;
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.related-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.related-header h2 {
+    font-size: 1.8rem;
+    color: #2f4372;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    gap: 10px;
+}
+
+.related-nav-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-arrow {
+    width: 40px;
+    height: 40px;
+    background: #233666;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.related-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+    scrollbar-width: none;
+}
+
+.project-card {
+    flex: 0 0 calc(33.333% - 14px);
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    max-width: 317px;
+    height: 429px;
+}
+
+.card-image-wrapper {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+
+
+.hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 53, 87, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.project-card:hover .hover-overlay {
+    opacity: 1;
+}
+
+.know-more-btn {
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 10px 20px;
+    transform: translateY(20px);
+    transition: 0.3s;
+    opacity: 0;
+}
+
+.project-card:hover .know-more-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.related-pagination {
+    display: none;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/*
+=========================================
+12. RESPONSIVE MEDIA QUERIES
+=========================================
+*/
+
+/* Laptops (Small Desktops) - 1200px */
+@media (max-width: 1200px) {
+    .blogs-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .secondary-blog-card {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid #e0e0e0;
+    }
+}
+
+/* Tablets (1050px) */
+@media (max-width: 1050px) {
+    .main-header {
+        padding: 16px 20px;
+    }
+
+    .about-slider-section {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .about-slider-content {
+        max-width: 100%;
+        padding: 40px 0;
+    }
+
+    .about-slider {
+        padding-bottom: 40px;
+    }
+
+    .expertise-single-box {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 30px;
+    }
+
+    .expertise-item {
+        flex: 1 1 50%;
+        border-right: none;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 30px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    /* About Gallery Tablet */
+    .projects-gallery .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        /* 2 Columns */
+        grid-auto-rows: 200px;
+    }
+
+    /* Reset spans for tablet */
+    .g-row-2,
+    .g-row-1 {
+        grid-row: auto !important;
+    }
+
+    .g-col-1,
+    .g-col-2,
+    .g-col-3,
+    .g-col-4 {
+        grid-column: auto !important;
+    }
+
+    /* Project Page Specific */
+    .amenities-collage-grid {
+        flex-direction: column !important;
+        min-height: auto;
+    }
+
+    .collage-left-column {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 160px;
+    }
+
+    .collage-right-column {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .tall-item {
+        min-height: 350px;
+    }
+
+    /* .related-nav-arrows {
+        display: block;
+    } */
+
+    .video-thumbnail {
+        height: 303px;
+    }
+
+    .related-pagination {
+        display: flex;
+    }
+
+    .related-grid {
+        scroll-snap-type: x mandatory;
+    }
+
+    .project-card {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+        max-width: 394px;
+        width: 100%;
+    }
+
+    /* About Us - Collage Grid Responsive */
+    .collage-grid {
+        grid-template-columns: 1fr 1fr;
+        /* 2 Columns on Tablet */
+    }
+
+    .projects-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-nav ul {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        gap: 10px;
+    }
+
+    .projects-nav li {
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+
+    .projects-nav li.active .tab-arrow {
+        display: none;
+    }
+}
+
+/* Mobile (Small Screens) - 768px */
+@media (max-width: 768px) {
+
+    /* Global Padding */
+    .main-header,
+    .projects-section,
+    .blogs-section,
+    .expertise-overlap-container,
+    .contact-section-wrapper,
+    .footer-container,
+    .projects {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        box-sizing: border-box;
+    }
+
+    .key-features {
+        gap: 19px;
+    }
+
+    /* Header */
+    .main-nav {
+        display: none;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+    }
+
+    .mobile-menu-icon {
+        display: block;
+    }
+
+    .who-text p {
+        font-size: 15px;
+        line-height: 1.75rem;
+        max-width: 1320px;
+        width: 100%;
+        color: rgb(31 41 55);
+        font-weight: 600;
+    }
+
+    .who-section {
+        padding: 60px 22px;
+    }
+
+    /* Home Banner */
+    .stats-banner {
+        flex-direction: column;
+        padding: 22px 0;
+    }
+
+    .stats-block {
+        margin-bottom: 26px;
+    }
+
+    .stats-block::after,
+    .stats-block::before {
+        display: none;
+    }
+
+    /* Home Expertise */
+    .expertise-single-box {
+        flex-direction: column;
+        margin-top: -50px;
+        padding: 30px 20px;
+        height: auto;
+    }
+
+    .expertise-item {
+        flex: 1 1 100%;
+        border-bottom: 1px solid #eee;
+        padding: 20px 0;
+        margin-bottom: 0;
+    }
+
+    .expertise-item:last-child {
+        border-bottom: none;
+    }
+
+    /* Home Blogs */
+    .blogs-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .blogs-header h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Home Contact */
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-form-box {
+        padding: 40px 20px;
+    }
+
+    .contact-image-box {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    /* Footer */
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    /* ABOUT PAGE MOBILE */
+    /* ... (about page styles removed for brevity, but exist in the source) ... */
+
+    /* ABOUT PROJECTS GALLERY MOBILE (Re-definition from 1024px) */
+    .projects-inner {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .projects-nav ul {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 10px;
+    }
+
+    .projects-nav li {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .projects-gallery .gallery-grid {
+        grid-template-columns: 1fr;
+        /* 1 Column */
+        grid-auto-rows: 250px;
+        gap: 15px;
+    }
+
+    /* Hide lightbox arrows (re-defined) */
+    .lb-prev,
+    .lb-next {
+        display: none;
+    }
+
+    /* About Us - Collage Grid Responsive (Mobile) */
+    .collage-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        /* padding: 0 7px; */
+    }
+
+    .collage .tile {
+        min-height: auto;
+    }
+
+    .collage .tile img {
+        height: 250px;
+        /* Fixed height for images on mobile */
+    }
+
+    /* Projects Page Specific Gallery - Mobile */
+    .projects-section {
+        padding: 32px 16px;
+    }
+
+    .projects-tabs {
+        position: relative;
+        /* Original typo retained */
+    }
+
+    .project-tab {
+        display: block;
+        padding-left: 0;
+    }
+
+    .project-tab.active {
+        display: inline-block;
+        /* so arrow looks same as desktop */
+        margin-bottom: 16px;
+    }
+
+    /* GALLERY: one column, full width images */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 16px;
+    }
+
+    /* remove the special tall / span rules on mobile */
+    .gallery-grid .gallery-item {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+    /* Project Detail Page */
+    .amenities-grid-container,
+    .floorplan-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small Mobile (max-width: 600px for project detail) */
+@media (max-width: 600px) {
+
+    .amenities-grid-container,
+    .floorplan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 30px;
+    }
+}
+
+/* Very Small Devices (480px) */
+@media (max-width: 480px) {
+    .projects-section {
+        padding: 24px 12px !important;
+    }
+
+    .projects-title {
+        font-size: 0.9rem;
+    }
+
+    .project-tab.active {
+        padding: 10px 203px 10px 15px;
+    }
+
+    .project-tab.active::after {
+        border-top-width: 17px;
+        border-bottom-width: 25px;
+        border-left-width: 27px;
+        right: -48px;
+        height: 2px;
+        width: 22px;
+    }
+
+    .info-tabs-nav {
+        gap: 20px;
+        padding: 5px;
+    }
+}
+
+/*
+=========================================
+FINAL FOOTER STYLING (The second block provided)
+=========================================
+*/
+.new-footer {
+    background-color: #fff;
+    padding: 60px 0 20px;
+    border-top: 1px solid #eee;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #222;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 0.8fr 1.2fr;
+    gap: 50px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 90%;
+}
+
+/* Column Styles */
+.footer-col h3 {
+    color: #1f3557;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+
+.footer-logo {
+    width: 150px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.footer-desc {
+    color: #555;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    max-width: 350px;
+}
+
+/* Links List */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #1f3557;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #007cba;
+}
+
+/* Contact Rows */
+.contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.contact-row a {
+    text-decoration: none;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.contact-row a:hover {
+    color: #1f3557;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.social-btn {
+    width: 35px;
+    height: 35px;
+    background-color: #1f3557;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+    font-size: 20px;
+}
+
+.social-btn:hover {
+    background-color: #007cba;
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+/* Copyright Bar */
+.copyright-bar {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* --- Responsive Media Queries (Footer) --- */
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        /* 2 Columns */
+        gap: 40px;
+    }
+}
+
+/* Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        /* 1 Column Stack */
+        text-align: left;
+        /* Center aligning all elements */
+        gap: 30px;
+    }
+
+    /* Re-aligning elements that might be centered by default to left, or left to center */
+    .footer-logo,
+    .footer-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .contact-row {
+        justify-content: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+    /* Ensure Brand column spans full width when stacked */
+    .brand-col {
+        grid-column: span 1;
+    }
+}
+
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: #2F4372;
+    color: #fff;
+    padding: 15px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+}
+
+.form-control {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 4px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    color: #fff;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
